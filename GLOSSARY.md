@@ -28,6 +28,10 @@ _Avoid_: OG image, social card, thumbnail
 An article written in the CMS, either a draft or published. Visitors only ever see published posts.
 _Avoid_: article, blog entry, news
 
+**Media**:
+A file the team uploads in the CMS, such as the share image or a post's cover image. Each one has its own public address on `media.99stud.com` (`media-preview.99stud.com` for previews), whether or not the page that uses it is published.
+_Avoid_: asset (the scene's files), upload, attachment
+
 **Policy**:
 A legal page written in the CMS (legal notice, privacy policy…), served at `/<slug>` once published. The legal notice is the one policy with built-in defaults.
 _Avoid_: legal page, terms page, CMS page

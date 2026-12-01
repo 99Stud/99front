@@ -57,7 +57,7 @@ One section per feature area. Each answers the same four questions: what exists,
 **Gotchas**
 
 - `og:title` is set in full by `getPageMetadata`; the layout's title template does not reach it. Check both `<title>` and `og:title`.
-- Share image URLs are relative in the CMS and made absolute by `metadataBase`: the tag should carry a full URL.
+- Share image URLs are on the media domain once deployed (and in `pnpm preview`), and relative in dev (`/api/media/file/...`), where `metadataBase` makes them absolute. Either way the tag should carry a full URL.
 
 ## Admin: login and branding
 
@@ -115,4 +115,4 @@ One section per feature area. Each answers the same four questions: what exists,
 - Create a draft post with a cover image; publish it.
 - Logged out, request `/api/posts`: only published posts are returned.
 
-**Gotchas**: locally, uploads go to the R2 emulation under `.wrangler/`, so they are per checkout.
+**Gotchas**: locally, uploads go to the R2 emulation under `.wrangler/`, so they are per checkout. `pnpm dev` serves them through Payload at `/api/media/file/...`. `pnpm preview` builds `MEDIA_URL` addresses (`media.99stud.com`) that local uploads never reach, so images break there by design.

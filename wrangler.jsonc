@@ -17,6 +17,11 @@
     "enabled": true,
     "logs": { "invocation_logs": true, "head_sampling_rate": 1 },
   },
+  "vars": {
+    // Custom domain of the 99front-media bucket: media is served from it, outside the Worker.
+    // Ignored in dev (see src/payload.config.ts)
+    "MEDIA_URL": "https://media.99stud.com",
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
@@ -49,6 +54,10 @@
   // WORKER_SELF_REFERENCE is left out on purpose: a service binding from a Preview calls the
   // production Worker, and OpenNext only uses it for ISR revalidation queues, which are not set up.
   "previews": {
+    // Custom domain of the 99front-media-preview bucket
+    "vars": {
+      "MEDIA_URL": "https://media-preview.99stud.com",
+    },
     "d1_databases": [
       {
         "binding": "D1",

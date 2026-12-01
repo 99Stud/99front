@@ -5,6 +5,7 @@ interface __BaseEnv_CloudflareEnv {
 	R2: R2Bucket;
 	D1: D1Database;
 	ASSETS: Fetcher;
+	MEDIA_URL: "https://media.99stud.com" | "https://media-preview.99stud.com";
 	PAYLOAD_SECRET: string;
 	RESEND_API_KEY: string;
 	WORKER_SELF_REFERENCE: Service<typeof import("./.open-next/worker").default>;
@@ -20,7 +21,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "PAYLOAD_SECRET" | "RESEND_API_KEY">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "MEDIA_URL" | "PAYLOAD_SECRET" | "RESEND_API_KEY">> {}
 }
 declare module "*.txt" {
 	const value: string;

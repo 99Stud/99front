@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
       destination: '/admin/signature',
       permanent: true,
     },
+    {
+      // Media moved to its own domain (docs/adr/0001-serve-media-from-r2-custom-domain.md); social
+      // networks may still hold the share image's old address. Production host only: dev still
+      // serves media at this route.
+      source: '/api/media/file/:filename',
+      has: [{ type: 'host', value: '99stud.com' }],
+      destination: 'https://media.99stud.com/:filename',
+      permanent: true,
+    },
     ...Object.entries(RENAMED_BRAND_FILES).map(([from, to]) => ({
       source: `/brand/${from}`,
       destination: `/brand/${to}`,
