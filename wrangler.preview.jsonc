@@ -5,6 +5,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "99front-preview-bindings",
   "compatibility_date": "2026-11-01",
+  "vars": {
+    "MEDIA_URL": "https://media-preview.99stud.com",
+  },
   "d1_databases": [
     {
       "binding": "D1",

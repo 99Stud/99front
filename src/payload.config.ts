@@ -19,6 +19,7 @@ import { Users } from './collections/Users';
 import { SiteSeo } from './globals/SiteSeo';
 import { SocialLinks } from './globals/SocialLinks';
 import { ADMIN_META } from './lib/admin/constants';
+import { mediaFileUrl } from './lib/media/mediaFileUrl';
 import { validateLinkUrl } from './lib/richText/validateLinkUrl';
 import { LINKABLE_COLLECTIONS } from './lib/routes/documentPaths';
 import { SITE_URL } from './lib/seo/constants';
@@ -102,6 +103,11 @@ const cloudflare =
     ? await getCloudflareContextFromWrangler()
     : await getCloudflareContext({ async: true });
 
+// Deployed environments serve media straight from R2 on its custom domain, outside Payload (see
+// docs/adr/0001-serve-media-from-r2-custom-domain.md). Dev keeps Payload's `/api/media/file/…`
+// route: the local R2 emulator has no public address, and wrangler.jsonc's vars load in dev too.
+const mediaUrl = isProduction ? cloudflare.env.MEDIA_URL : undefined;
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -181,7 +187,14 @@ export default buildConfig({
     }),
     r2Storage({
       bucket: cloudflare.env.R2,
-      collections: { media: true },
+      collections: {
+        media: mediaUrl
+          ? {
+              disablePayloadAccessControl: true,
+              generateFileURL: ({ filename, prefix }) => mediaFileUrl(mediaUrl, filename, prefix),
+            }
+          : true,
+      },
     }),
   ],
 });

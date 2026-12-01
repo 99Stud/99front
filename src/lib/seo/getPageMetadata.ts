@@ -9,7 +9,8 @@ import type { Metadata } from 'next';
 
 type OpenGraphImages = NonNullable<Metadata['openGraph']>['images'];
 
-// Media URLs are relative (`/api/media/file/...`); the root layout's `metadataBase` makes them absolute
+// Media URLs are absolute on the media domain once deployed, and relative in dev
+// (`/api/media/file/...`), where the root layout's `metadataBase` makes them absolute
 const toOpenGraphImages = (image: Media | number | null | undefined): OpenGraphImages => {
   if (!image || typeof image === 'number' || !image.url) return undefined;
   return [
