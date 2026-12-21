@@ -187,6 +187,9 @@ export default buildConfig({
     }),
     r2Storage({
       bucket: cloudflare.env.R2,
+      // The browser sends a file to R2 in 5 MB parts through the Worker, instead of one request
+      // that Payload caps at 20 MB and buffers whole in the Worker's 128 MB of memory
+      clientUploads: true,
       collections: {
         media: mediaUrl
           ? {
