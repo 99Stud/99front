@@ -113,6 +113,7 @@ One section per feature area. Each answers the same four questions: what exists,
 **Driving it**
 
 - Create a draft post with a cover image; publish it.
+- Upload a file over 20 MB to `media`: the browser sends it in 5 MB parts to `/api/storage-r2-multi-part-upload`, then creates the document. Check the stored size on the document.
 - Logged out, request `/api/posts`: only published posts are returned.
 
 **Gotchas**: locally, uploads go to the R2 emulation under `.wrangler/`, so they are per checkout. `pnpm dev` serves them through Payload at `/api/media/file/...`. `pnpm preview` builds `MEDIA_URL` addresses (`media.99stud.com`) that local uploads never reach, so images break there by design.
